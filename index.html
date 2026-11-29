@@ -7,15 +7,17 @@
   <meta name="theme-color" content="#080808">
   <meta name="description"
     content="Jinliang Liu — multimodal AI researcher working on post-training alignment, generative models, RAG, and intelligent agents.">
-  <title>Jinliang Liu — Multimodal AI Research</title>
+  <title>Jinliang Liu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=LXGW+WenKai+TC&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=LXGW+WenKai+TC&display=swap"
     rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer
+    onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer
+    onerror="document.documentElement.classList.remove('js')"></script>
   <style>
     *,
     *::before,
@@ -55,7 +57,8 @@
       overflow-x: hidden;
     }
 
-    body.menu-open {
+    body.menu-open,
+    body.lightbox-open {
       overflow: hidden;
     }
 
@@ -89,7 +92,6 @@
     .publication-number,
     .publication-status,
     .publication-meta,
-    .skill-block h3,
     .contact-label,
     .contact-links,
     .site-footer {
@@ -119,16 +121,18 @@
 
     .scroll-progress {
       position: fixed;
-      inset: 0 auto auto 0;
+      inset: 0 0 auto 0;
       z-index: 500;
-      width: 0;
       height: 2px;
       background: var(--paper);
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
       pointer-events: none;
     }
 
     .site-nav {
-      position: absolute;
+      position: fixed;
       inset: 0 0 auto 0;
       z-index: 100;
       display: grid;
@@ -140,10 +144,20 @@
       font-size: 10px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
+      transition: height 260ms ease, background-color 260ms ease, border-color 260ms ease, backdrop-filter 260ms ease;
+    }
+
+    .site-nav.is-scrolled {
+      height: 62px;
+      background: rgba(8, 8, 8, 0.9);
+      border-color: rgba(255, 255, 255, 0.14);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
     }
 
     .nav-location {
       justify-self: end;
+      transition: opacity 180ms ease;
     }
 
     .nav-wordmark {
@@ -502,6 +516,7 @@
     .statement-bg .manifesto-detail {
       display: grid;
       grid-template-columns: minmax(110px, 16vw) 1fr;
+      row-gap: 1.25em;
       padding-top: 5vh;
       padding-bottom: 5vh;
     }
@@ -525,7 +540,22 @@
 
     .collage-item {
       position: relative;
+      width: 100%;
       overflow: hidden;
+      background: #181818;
+      cursor: zoom-in;
+      text-align: left;
+    }
+
+    .collage-item::after {
+      position: absolute;
+      inset: 8px;
+      content: "";
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      opacity: 0;
+      transform: scale(0.985);
+      transition: opacity 260ms ease, transform 260ms ease;
+      pointer-events: none;
     }
 
     .collage-item img {
@@ -537,8 +567,20 @@
       transition: filter 0.6s ease;
     }
 
-    .collage-item:hover img {
+    .collage-item:hover img,
+    .collage-item:focus-visible img {
       filter: grayscale(0) contrast(1) brightness(1);
+    }
+
+    .collage-item:hover::after,
+    .collage-item:focus-visible::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .collage-item:focus-visible {
+      outline: 2px solid var(--paper);
+      outline-offset: 3px;
     }
 
     .collage-label {
@@ -581,6 +623,113 @@
 
     .collage-stack .collage-item {
       flex: 1;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 24px 3vw 28px;
+      color: var(--paper);
+      background: rgba(5, 5, 5, 0.97);
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 280ms ease, visibility 280ms;
+    }
+
+    .lightbox.is-open {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .lightbox-top,
+    .lightbox-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--ui);
+      font-size: 9px;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .lightbox-top {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .lightbox-bottom {
+      padding-top: 18px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .lightbox-close,
+    .lightbox-arrow {
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .lightbox-close {
+      padding: 8px 0 8px 16px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 0;
+      padding: 24px 7vw;
+    }
+
+    .lightbox-image {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 72vh;
+      object-fit: contain;
+      opacity: 0;
+      transform: scale(0.965);
+      transition: opacity 300ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lightbox.is-open .lightbox-image {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .lightbox-arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--line-dark);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      transition: color 180ms ease, background 180ms ease;
+    }
+
+    .lightbox-arrow:hover,
+    .lightbox-arrow:focus-visible {
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    .lightbox-prev {
+      left: 0;
+    }
+
+    .lightbox-next {
+      right: 0;
     }
 
     .dark-section .manifesto {
@@ -679,11 +828,26 @@
     }
 
     .publication {
+      position: relative;
+      isolation: isolate;
       display: grid;
       grid-template-columns: minmax(110px, 16vw) 1fr minmax(110px, 15vw);
       align-items: start;
       padding: 28px 0 34px;
       border-top: 1px solid var(--line-light);
+      transition: padding 260ms ease;
+    }
+
+    .publication::before {
+      position: absolute;
+      inset: 0 -1.2vw;
+      z-index: -1;
+      content: "";
+      background: rgba(8, 8, 8, 0.045);
+      opacity: 0;
+      transform: scaleY(0.25);
+      transform-origin: bottom;
+      transition: opacity 260ms ease, transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .publication:last-child {
@@ -704,6 +868,7 @@
       font-family: var(--display);
       font-size: clamp(20px, 2.4vw, 38px);
       line-height: 1.16;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .publication-meta {
@@ -720,6 +885,19 @@
       text-align: right;
     }
 
+    @media (hover: hover) {
+      .publication:hover::before,
+      .publication:focus-within::before {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+
+      .publication:hover .publication-title,
+      .publication:focus-within .publication-title {
+        transform: translateX(12px);
+      }
+    }
+
     .text-link {
       display: inline-block;
       border-bottom: 1px solid currentColor;
@@ -729,37 +907,6 @@
     .text-link:hover,
     .text-link:focus-visible {
       opacity: 0.48;
-    }
-
-    .skills {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      margin-top: 9vh;
-      background: var(--line-dark);
-      border: 1px solid var(--line-dark);
-    }
-
-    .skill-block {
-      min-height: 180px;
-      padding: 26px;
-      background: var(--ink);
-    }
-
-    .skill-block h3 {
-      margin-bottom: 52px;
-      color: var(--muted);
-      font-size: 8px;
-      font-weight: 400;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    .skill-block p {
-      font-size: clamp(17px, 1.7vw, 26px);
-      font-weight: 300;
-      letter-spacing: -0.015em;
-      line-height: 1.3;
     }
 
     .contact {
@@ -856,17 +1003,6 @@
       font-family: var(--chinese);
     }
 
-    .js .reveal {
-      opacity: 0;
-      transform: translateY(34px);
-      transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1), transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .js .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     @media (max-width: 900px) {
       .site-nav {
         grid-template-columns: 1fr auto;
@@ -900,7 +1036,7 @@
       }
 
       .hero-copy {
-        padding: 130px 22px 26px;
+        padding: 130px 22px 110px;
       }
 
       .hero-kicker {
@@ -908,11 +1044,17 @@
       }
 
       .hero-title {
-        font-size: clamp(64px, 17.5vw, 144px);
+        font-size: clamp(60px, 14.8vw, 118px);
       }
 
       .hero-title-line2 {
         margin-left: 8vw;
+      }
+
+      .hero-title-line2 .hero-title-last {
+        display: block;
+        width: max-content;
+        margin-left: 30vw;
       }
 
       .hero-footer {
@@ -948,6 +1090,26 @@
         grid-column: 2;
       }
 
+      .statement-bg {
+        margin-left: -22px;
+        margin-right: -22px;
+        margin-bottom: -90px;
+        padding-left: 22px;
+        padding-right: 22px;
+        padding-bottom: 90px;
+      }
+
+      .statement-bg::after {
+        width: 100%;
+        background: linear-gradient(90deg, rgba(8, 8, 8, 0.92) 0%, rgba(8, 8, 8, 0.68) 100%);
+      }
+
+      .statement-bg .section-heading,
+      .statement-bg .manifesto,
+      .statement-bg .manifesto-detail {
+        max-width: 100%;
+      }
+
       .statement-bg .manifesto-detail {
         grid-template-columns: 58px 1fr;
       }
@@ -958,21 +1120,32 @@
       }
 
       .profile-collage {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: none;
+        grid-auto-rows: minmax(210px, 32vh);
         gap: 4px;
+        height: auto;
       }
 
-      .collage-col-tall,
+      .collage-col-tall {
+        grid-column: 1;
+        grid-row: span 2;
+      }
+
       .collage-mid-top,
       .collage-mid-bottom {
-        grid-column: 1;
+        grid-column: 2;
         grid-row: auto;
       }
 
       .collage-stack {
-        grid-column: 1;
+        grid-column: 1 / -1;
         grid-row: auto;
-        min-height: 60vh;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        height: min(34vh, 300px);
+        min-height: 0;
       }
 
       .experience-item {
@@ -1022,25 +1195,76 @@
       }
 
       .hero-copy {
-        padding: 100px 18px 22px;
+        padding: 100px 18px 96px;
       }
 
       .hero-kicker {
         width: 70vw;
+        margin-bottom: 3vh;
         font-size: 8px;
       }
 
       .hero-title {
-        font-size: clamp(58px, 20vw, 104px);
-        line-height: 0.78;
+        font-size: clamp(52px, 18vw, 82px);
+        line-height: 0.8;
       }
 
       .hero-title-line2 {
         margin-left: 0;
       }
 
+      .hero-title-line2 .hero-title-last {
+        margin-left: 18vw;
+      }
+
       .hero-footer {
-        font-size: 7px;
+        right: 18px;
+        bottom: 18px;
+        left: 18px;
+        font-size: 7.5px;
+        line-height: 1.45;
+      }
+
+      .hero-footer a {
+        max-width: 96px;
+        text-align: right;
+      }
+
+      .profile-collage {
+        grid-auto-rows: clamp(160px, 47vw, 210px);
+        padding: 44px 0;
+      }
+
+      .collage-stack {
+        height: clamp(150px, 42vw, 190px);
+      }
+
+      .lightbox {
+        padding: 18px;
+      }
+
+      .lightbox-stage {
+        padding: 18px 0 72px;
+      }
+
+      .lightbox-image {
+        max-height: 66vh;
+      }
+
+      .lightbox-arrow {
+        top: auto;
+        bottom: 12px;
+        width: 44px;
+        height: 44px;
+        transform: none;
+      }
+
+      .lightbox-prev {
+        left: calc(50% - 52px);
+      }
+
+      .lightbox-next {
+        right: calc(50% - 52px);
       }
 
       .section-shell {
@@ -1062,6 +1286,15 @@
 
       .manifesto-copy {
         font-size: 36px;
+      }
+
+      .statement-bg {
+        margin-left: -18px;
+        margin-right: -18px;
+        margin-bottom: -74px;
+        padding-left: 18px;
+        padding-right: 18px;
+        padding-bottom: 74px;
       }
 
       .statement-bg .manifesto-detail {
@@ -1098,18 +1331,6 @@
       .publication-title {
         padding: 0;
         font-size: 21px;
-      }
-
-      .skills {
-        grid-template-columns: 1fr;
-      }
-
-      .skill-block {
-        min-height: 0;
-      }
-
-      .skill-block h3 {
-        margin-bottom: 28px;
       }
 
       .contact {
@@ -1161,7 +1382,8 @@
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <nav class="site-nav" aria-label="Primary navigation">
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
+    <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false"
+      aria-controls="site-menu">
       <span class="menu-icon" aria-hidden="true"></span>
       <span class="menu-label">Menu</span>
     </button>
@@ -1188,7 +1410,8 @@
       <p class="hero-kicker">A penny for your thoughts?</p>
       <h1 class="hero-title" aria-label="Luca Jinliang Liu">
         <span>Luca</span>
-        <span class="hero-title-line2"><span class="title-outline">Jinliang</span> <span>Liu</span></span>
+        <span class="hero-title-line2"><span class="title-outline">Jinliang</span> <span
+            class="hero-title-last">Liu</span></span>
       </h1>
       <div class="hero-footer">
         <p>Multimodal AI<br>Research / 2026</p>
@@ -1207,31 +1430,34 @@
       </div>
 
       <div class="profile-collage reveal">
-        <div class="collage-item collage-col-tall">
-          <img src="pics/photography1.jpg" alt="Daily">
+        <button class="collage-item collage-col-tall" type="button" data-gallery-item
+          aria-label="Open Daily in image viewer">
+          <img src="pics/photography1.jpg" alt="Daily" width="1080" height="1920" loading="lazy" decoding="async">
           <span class="collage-label">Daily</span>
-        </div>
-        <div class="collage-item collage-mid-top">
-          <img src="pics/collection.jpg" alt="Collection">
+        </button>
+        <button class="collage-item collage-mid-top" type="button" data-gallery-item
+          aria-label="Open Collection in image viewer">
+          <img src="pics/collection.jpg" alt="Collection" width="1280" height="1920" loading="lazy" decoding="async">
           <span class="collage-label">Collection</span>
-        </div>
-        <div class="collage-item collage-mid-bottom">
-          <img src="pics/calligraphy.png" alt="Calligraphy">
+        </button>
+        <button class="collage-item collage-mid-bottom" type="button" data-gallery-item
+          aria-label="Open Calligraphy in image viewer">
+          <img src="pics/calligraphy.png" alt="Calligraphy" width="960" height="1804" loading="lazy" decoding="async">
           <span class="collage-label">Calligraphy</span>
-        </div>
+        </button>
         <div class="collage-stack">
-          <div class="collage-item">
-            <img src="pics/music.png" alt="Music">
+          <button class="collage-item" type="button" data-gallery-item aria-label="Open Music in image viewer">
+            <img src="pics/music.png" alt="Music" width="414" height="270" loading="lazy" decoding="async">
             <span class="collage-label">Music</span>
-          </div>
-          <div class="collage-item">
-            <img src="pics/photography.png" alt="Photography">
+          </button>
+          <button class="collage-item" type="button" data-gallery-item aria-label="Open Photography in image viewer">
+            <img src="pics/photography.png" alt="Photography" width="1919" height="1080" loading="lazy" decoding="async">
             <span class="collage-label">Photography</span>
-          </div>
-          <div class="collage-item">
-            <img src="pics/profile.jpg" alt="Portrait">
+          </button>
+          <button class="collage-item" type="button" data-gallery-item aria-label="Open Selfie in image viewer">
+            <img src="pics/profile.jpg" alt="Portrait" width="1200" height="800" loading="lazy" decoding="async">
             <span class="collage-label">Selfie</span>
-          </div>
+          </button>
         </div>
       </div>
 
@@ -1395,14 +1621,41 @@
     </div>
   </footer>
 
+  <div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="lightbox-caption">
+    <div class="lightbox-top">
+      <span>Selected image</span>
+      <button class="lightbox-close" type="button" aria-label="Close image viewer">Close ×</button>
+    </div>
+    <div class="lightbox-stage">
+      <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous image">←</button>
+      <img class="lightbox-image" src="" alt="">
+      <button class="lightbox-arrow lightbox-next" type="button" aria-label="Next image">→</button>
+    </div>
+    <div class="lightbox-bottom">
+      <span id="lightbox-caption">Image</span>
+      <span class="lightbox-count">01 / 06</span>
+    </div>
+  </div>
+
   <script>
     const body = document.body;
     const menuButton = document.querySelector('.menu-button');
     const menuPanel = document.querySelector('.menu-panel');
     const menuLinks = document.querySelectorAll('.menu-list a');
     const progress = document.querySelector('.scroll-progress');
+    const siteNav = document.querySelector('.site-nav');
+    const navLocation = document.querySelector('.nav-location');
+    const navSections = [
+      { element: document.querySelector('#top'), label: 'Chengdu / China' },
+      { element: document.querySelector('#profile'), label: '01 / Profile' },
+      { element: document.querySelector('#publications'), label: '02 / Publications' },
+      { element: document.querySelector('#experience'), label: '03 / Experience' },
+      { element: document.querySelector('#contact'), label: '04 / Contact' },
+    ];
 
     function setMenu(open) {
+      menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
       menuButton.setAttribute('aria-expanded', String(open));
       menuPanel.setAttribute('aria-hidden', String(!open));
       menuPanel.classList.toggle('is-open', open);
@@ -1416,34 +1669,170 @@
     menuLinks.forEach((link) => link.addEventListener('click', () => setMenu(false)));
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') setMenu(false);
+      if (event.key === 'Escape' && menuPanel.classList.contains('is-open')) setMenu(false);
     });
 
-    function updateProgress() {
+    function updateScrollUI() {
       const available = document.documentElement.scrollHeight - window.innerHeight;
-      const percentage = available > 0 ? (window.scrollY / available) * 100 : 0;
-      progress.style.width = `${percentage}%`;
+      const percentage = available > 0 ? window.scrollY / available : 0;
+      const marker = window.scrollY + window.innerHeight * 0.38;
+      let activeSection = navSections[0];
+
+      navSections.forEach((section) => {
+        if (section.element && section.element.offsetTop <= marker) activeSection = section;
+      });
+
+      progress.style.transform = `scaleX(${percentage})`;
+      siteNav.classList.toggle('is-scrolled', window.scrollY > window.innerHeight * 0.72);
+      navLocation.textContent = activeSection.label;
     }
 
-    updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
+    let scrollFramePending = false;
+
+    function requestScrollUpdate() {
+      if (scrollFramePending) return;
+      scrollFramePending = true;
+      window.requestAnimationFrame(() => {
+        updateScrollUI();
+        scrollFramePending = false;
+      });
+    }
+
+    updateScrollUI();
+    window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+    window.addEventListener('resize', requestScrollUpdate);
+
+    /* ── Accessible image viewer ── */
+    const galleryItems = Array.from(document.querySelectorAll('[data-gallery-item]'));
+    const lightbox = document.querySelector('#gallery-lightbox');
+    const lightboxImage = lightbox.querySelector('.lightbox-image');
+    const lightboxCaption = lightbox.querySelector('#lightbox-caption');
+    const lightboxCount = lightbox.querySelector('.lightbox-count');
+    const lightboxClose = lightbox.querySelector('.lightbox-close');
+    const lightboxPrevious = lightbox.querySelector('.lightbox-prev');
+    const lightboxNext = lightbox.querySelector('.lightbox-next');
+    const lightboxStage = lightbox.querySelector('.lightbox-stage');
+    let galleryIndex = 0;
+    let galleryTrigger = null;
+    let swipeStartX = null;
+    let justSwiped = false;
+
+    function showGalleryImage(index) {
+      galleryIndex = (index + galleryItems.length) % galleryItems.length;
+      const item = galleryItems[galleryIndex];
+      const source = item.querySelector('img');
+      const label = item.querySelector('.collage-label').textContent.trim();
+
+      lightboxImage.src = source.currentSrc || source.src;
+      lightboxImage.alt = source.alt;
+      lightboxCaption.textContent = label;
+      lightboxCount.textContent = `${String(galleryIndex + 1).padStart(2, '0')} / ${String(galleryItems.length).padStart(2, '0')}`;
+    }
+
+    function openLightbox(index, trigger) {
+      galleryTrigger = trigger;
+      showGalleryImage(index);
+      lightbox.setAttribute('aria-hidden', 'false');
+      lightbox.classList.add('is-open');
+      body.classList.add('lightbox-open');
+      window.setTimeout(() => lightboxClose.focus(), 60);
+    }
+
+    function closeLightbox() {
+      if (!lightbox.classList.contains('is-open')) return;
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      body.classList.remove('lightbox-open');
+      galleryTrigger?.focus();
+    }
+
+    galleryItems.forEach((item, index) => {
+      item.addEventListener('click', () => openLightbox(index, item));
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxPrevious.addEventListener('click', () => showGalleryImage(galleryIndex - 1));
+    lightboxNext.addEventListener('click', () => showGalleryImage(galleryIndex + 1));
+    lightbox.addEventListener('click', (event) => {
+      if (justSwiped) return;
+      if (event.target === lightbox || event.target === lightboxStage) closeLightbox();
+    });
+
+    lightboxStage.addEventListener('pointerdown', (event) => {
+      swipeStartX = event.clientX;
+    });
+
+    lightboxStage.addEventListener('pointerup', (event) => {
+      if (swipeStartX === null) return;
+      const distance = event.clientX - swipeStartX;
+      if (Math.abs(distance) > 50) {
+        justSwiped = true;
+        window.setTimeout(() => { justSwiped = false; }, 0);
+        showGalleryImage(galleryIndex + (distance < 0 ? 1 : -1));
+      }
+      swipeStartX = null;
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!lightbox.classList.contains('is-open')) return;
+
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowLeft') showGalleryImage(galleryIndex - 1);
+      if (event.key === 'ArrowRight') showGalleryImage(galleryIndex + 1);
+
+      if (event.key === 'Tab') {
+        const controls = [lightboxClose, lightboxPrevious, lightboxNext];
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    function revealAllContent() {
+      document.querySelectorAll('.reveal').forEach((element) => element.classList.add('is-visible'));
+    }
+
     /* ── GSAP ScrollTrigger animations ── */
+    let gsapFallbacksBound = false;
+
     function initGSAP() {
+      if (reducedMotion) {
+        revealAllContent();
+        return;
+      }
+
       if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
-        // GSAP not loaded yet, retry
-        setTimeout(initGSAP, 100);
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initGSAP, { once: true });
+          return;
+        }
+        if (!gsapFallbacksBound) {
+          gsapFallbacksBound = true;
+          window.addEventListener('load', () => {
+            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+              initGSAP();
+            } else {
+              revealAllContent();
+            }
+          }, { once: true });
+          window.setTimeout(() => {
+            if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') revealAllContent();
+          }, 2000);
+        }
         return;
       }
 
       gsap.registerPlugin(ScrollTrigger);
-
-      if (reducedMotion) {
-        document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
-        return;
-      }
+      document.documentElement.classList.add('animations-ready');
+      window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 
       /* Reveal animations with stagger */
       const revealItems = document.querySelectorAll('.reveal');
@@ -1455,10 +1844,10 @@
             y: 0,
             duration: 0.8,
             ease: 'power2.out',
+            clearProps: 'transform',
             scrollTrigger: {
               trigger: item,
               start: 'top 88%',
-              end: 'top 60%',
               toggleActions: 'play none none none',
               once: true,
               onEnter: () => item.classList.add('is-visible'),
@@ -1470,30 +1859,38 @@
       /* Hero parallax */
       const heroImg = document.querySelector('.hero-image img');
       if (heroImg) {
-        gsap.to(heroImg, {
-          yPercent: -15,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.hero',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.5,
+        gsap.fromTo(heroImg,
+          { scale: 1.5, yPercent: 0 },
+          {
+            scale: 1.5,
+            yPercent: -15,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.hero',
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.5,
+            }
           }
-        });
+        );
       }
 
       /* Parallax for collage images */
       document.querySelectorAll('.collage-item img').forEach((img) => {
-        gsap.to(img, {
-          yPercent: -8,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: img.parentElement,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.3,
+        gsap.fromTo(img,
+          { scale: 1.16, yPercent: 4 },
+          {
+            scale: 1.16,
+            yPercent: -4,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: img.parentElement,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.3,
+            }
           }
-        });
+        );
       });
 
       /* Section heading slide-in */
