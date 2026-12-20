@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS traffic (
+  day TEXT NOT NULL,
+  region TEXT NOT NULL,
+  visitors INTEGER NOT NULL DEFAULT 0,
+  views INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, region)
+);
