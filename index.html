@@ -779,6 +779,13 @@
       transition: opacity 300ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .lightbox-image.is-diagram {
+      width: min(84vw, 1080px);
+      max-height: 76vh;
+      background: #ffffff;
+      padding: clamp(10px, 1.5vw, 18px);
+    }
+
     .lightbox.is-open .lightbox-image {
       opacity: 1;
       transform: scale(1);
@@ -965,7 +972,56 @@
       text-align: right;
     }
 
+    .publication-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(190px, 21vw, 280px);
+      gap: clamp(20px, 3vw, 44px);
+      align-items: start;
+      padding-right: clamp(16px, 2.5vw, 36px);
+    }
+
+    .publication-main .publication-title {
+      padding-right: 0;
+    }
+
+    .publication-figure {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      padding: 8px;
+      background: #ffffff;
+      border: 1px solid rgba(16, 16, 15, 0.14);
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color 240ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease;
+    }
+
+    .publication-figure img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .publication-figure:focus-visible {
+      outline: 2px solid var(--light-primary);
+      outline-offset: 3px;
+    }
+
     @media (hover: hover) {
+
+      .publication-figure:hover,
+      .publication-figure:focus-visible {
+        border-color: rgba(16, 16, 15, 0.42);
+        box-shadow: 0 8px 22px rgba(16, 16, 15, 0.08);
+      }
+
+      .publication-figure:hover img,
+      .publication-figure:focus-visible img {
+        transform: scale(1.03);
+      }
 
       .publication:hover::before,
       .publication:focus-within::before {
@@ -1524,6 +1580,12 @@
         grid-template-columns: 58px 1fr;
       }
 
+      .publication-main {
+        grid-template-columns: minmax(0, 1fr) clamp(150px, 28vw, 220px);
+        gap: 20px;
+        padding-right: 0;
+      }
+
       .publication-status {
         display: none;
       }
@@ -1877,6 +1939,15 @@
         padding: 22px 0 26px;
       }
 
+      .publication-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      .publication-figure {
+        max-width: 100%;
+      }
+
       .publication-number {
         font-size: 10px;
         letter-spacing: 0.06em;
@@ -2171,46 +2242,78 @@
 
         <article class="publication reveal">
           <span class="publication-number">P / 02</span>
-          <div>
-            <p class="publication-title">Think Parallax: Solving Multi-Hop Problems via Multi-View Knowledge-Graph-Based
-              Retrieval-Augmented Generation</p>
-            <p class="publication-meta">J. Liu et al./ ACL 2026 Main Conference / <a class="text-link"
-                href="https://arxiv.org/abs/2510.15552" target="_blank" rel="noopener noreferrer">arXiv:2510.15552</a>
-            </p>
+          <div class="publication-main">
+            <div>
+              <p class="publication-title">Think Parallax: Solving Multi-Hop Problems via Multi-View Knowledge-Graph-Based
+                Retrieval-Augmented Generation</p>
+              <p class="publication-meta">J. Liu et al./ ACL 2026 Main Conference / <a class="text-link"
+                  href="https://arxiv.org/abs/2510.15552" target="_blank" rel="noopener noreferrer">arXiv:2510.15552</a>
+              </p>
+            </div>
+            <button class="publication-figure" type="button" data-paper-figure
+              data-figure-caption="Think Parallax — Architecture Overview"
+              aria-label="Inspect Think Parallax main figure">
+              <img src="pics/papers/think-parallax.png" alt="Architecture of ParallaxRAG showing Preprocess, Retrieval, and Generate stages"
+                width="679" height="377" loading="lazy" decoding="async">
+            </button>
           </div>
           <span class="publication-status">Main conference<br>2026</span>
         </article>
 
         <article class="publication reveal">
           <span class="publication-number">P / 03</span>
-          <div>
-            <p class="publication-title">MuLaCover: Flexible Cover Song Generation via Symbolic Lead Sheet Control</p>
-            <p class="publication-meta">L. Yi et al. / NeurIPS 2026 Poster / <a class="text-link"
-                href="https://arxiv.org/abs/2610.26684" target="_blank" rel="noopener noreferrer">arXiv:2610.26684</a>
-            </p>
+          <div class="publication-main">
+            <div>
+              <p class="publication-title">MuLaCover: Flexible Cover Song Generation via Symbolic Lead Sheet Control</p>
+              <p class="publication-meta">L. Yi et al. / NeurIPS 2026 Poster / <a class="text-link"
+                  href="https://arxiv.org/abs/2610.26684" target="_blank" rel="noopener noreferrer">arXiv:2610.26684</a>
+              </p>
+            </div>
+            <button class="publication-figure" type="button" data-paper-figure
+              data-figure-caption="MuLaCover — Architecture Overview"
+              aria-label="Inspect MuLaCover main figure">
+              <img src="pics/papers/mulacover.svg" alt="Overview of MuLaCover symbolic lead sheet controlled cover song generation"
+                width="297" height="132" loading="lazy" decoding="async">
+            </button>
           </div>
           <span class="publication-status">Poster<br>2026</span>
         </article>
 
         <article class="publication reveal">
           <span class="publication-number">P / 04</span>
-          <div>
-            <p class="publication-title">HeartMuLa: A Family of Open Sourced Music Foundation Models</p>
-            <p class="publication-meta">Y. Xie et al. / Technical Report / <a class="text-link"
-                href="https://arxiv.org/abs/2601.10547" target="_blank" rel="noopener noreferrer">arXiv:2601.10547</a>
-            </p>
+          <div class="publication-main">
+            <div>
+              <p class="publication-title">HeartMuLa: A Family of Open Sourced Music Foundation Models</p>
+              <p class="publication-meta">Y. Xie et al. / Technical Report / <a class="text-link"
+                  href="https://arxiv.org/abs/2601.10547" target="_blank" rel="noopener noreferrer">arXiv:2601.10547</a>
+              </p>
+            </div>
+            <button class="publication-figure" type="button" data-paper-figure
+              data-figure-caption="HeartMuLa — Architecture Overview"
+              aria-label="Inspect HeartMuLa main figure">
+              <img src="pics/papers/heartmula.png" alt="Architecture of HeartMuLa music foundation model"
+                width="753" height="612" loading="lazy" decoding="async">
+            </button>
           </div>
           <span class="publication-status">Technical report<br>2026</span>
         </article>
 
         <article class="publication reveal">
           <span class="publication-number">P / 05</span>
-          <div>
-            <p class="publication-title">Frequency Domain Enhanced U-Net for Low-Frequency Information-Rich Image
-              Segmentation in Surgical and Deep-Sea Exploration Robots</p>
-            <p class="publication-meta">G. Huo et al. / Preprint / <a class="text-link"
-                href="https://arxiv.org/abs/2502.03829" target="_blank" rel="noopener noreferrer">arXiv:2502.03829</a>
-            </p>
+          <div class="publication-main">
+            <div>
+              <p class="publication-title">Frequency Domain Enhanced U-Net for Low-Frequency Information-Rich Image
+                Segmentation in Surgical and Deep-Sea Exploration Robots</p>
+              <p class="publication-meta">G. Huo et al. / Preprint / <a class="text-link"
+                  href="https://arxiv.org/abs/2502.03829" target="_blank" rel="noopener noreferrer">arXiv:2502.03829</a>
+              </p>
+            </div>
+            <button class="publication-figure" type="button" data-paper-figure
+              data-figure-caption="FE-UNet — Architecture Overview"
+              aria-label="Inspect FE-UNet main figure">
+              <img src="pics/papers/fe-unet.png" alt="Architectures of FE-UNet, Perception Frequency Block, and Wavelet-Adaptive Spectral Fusion"
+                width="1607" height="1125" loading="lazy" decoding="async">
+            </button>
           </div>
           <span class="publication-status">Under review<br>2025</span>
         </article>
@@ -3255,6 +3358,7 @@
 
     /* ── Accessible image viewer ── */
     const galleryItems = Array.from(document.querySelectorAll('[data-gallery-item]'));
+    const paperFigures = Array.from(document.querySelectorAll('[data-paper-figure]'));
     const lightbox = document.querySelector('#gallery-lightbox');
     const lightboxImage = lightbox.querySelector('.lightbox-image');
     const lightboxCaption = lightbox.querySelector('#lightbox-caption');
@@ -3263,24 +3367,27 @@
     const lightboxPrevious = lightbox.querySelector('.lightbox-prev');
     const lightboxNext = lightbox.querySelector('.lightbox-next');
     const lightboxStage = lightbox.querySelector('.lightbox-stage');
+    let activeCollection = galleryItems;
     let galleryIndex = 0;
     let galleryTrigger = null;
     let swipeStartX = null;
     let justSwiped = false;
 
     function showGalleryImage(index) {
-      galleryIndex = (index + galleryItems.length) % galleryItems.length;
-      const item = galleryItems[galleryIndex];
+      galleryIndex = (index + activeCollection.length) % activeCollection.length;
+      const item = activeCollection[galleryIndex];
       const source = item.querySelector('img');
-      const label = item.querySelector('.collage-label').textContent.trim();
+      const label = item.dataset.figureCaption || item.querySelector('.collage-label')?.textContent.trim() || source.alt;
 
+      lightboxImage.classList.toggle('is-diagram', item.hasAttribute('data-paper-figure'));
       lightboxImage.src = source.currentSrc || source.src;
       lightboxImage.alt = source.alt;
       lightboxCaption.textContent = label;
-      lightboxCount.textContent = `${String(galleryIndex + 1).padStart(2, '0')} / ${String(galleryItems.length).padStart(2, '0')}`;
+      lightboxCount.textContent = `${String(galleryIndex + 1).padStart(2, '0')} / ${String(activeCollection.length).padStart(2, '0')}`;
     }
 
-    function openLightbox(index, trigger) {
+    function openLightbox(index, trigger, collection = galleryItems) {
+      activeCollection = collection;
       galleryTrigger = trigger;
       showGalleryImage(index);
       lightbox.setAttribute('aria-hidden', 'false');
@@ -3298,7 +3405,11 @@
     }
 
     galleryItems.forEach((item, index) => {
-      item.addEventListener('click', () => openLightbox(index, item));
+      item.addEventListener('click', () => openLightbox(index, item, galleryItems));
+    });
+
+    paperFigures.forEach((item, index) => {
+      item.addEventListener('click', () => openLightbox(index, item, paperFigures));
     });
 
     lightboxClose.addEventListener('click', closeLightbox);
